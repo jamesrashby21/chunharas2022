@@ -1,6 +1,6 @@
 # PSYC 201A Replication Project (Fall 2026) by James Ashby
 
-This repository consists of an experimental replication of 'An Adaptive Perspective on Visual Working Memory Distortions' by Chunharas, Rademaker, Brady, and Serences (2022, Journal of Experimental Psychology). Data will be collected using the UC San Diego SONA platform, with a modernized version of the task code built using the Brady Lab's plugins (Vision and Memory Lab @ UC San Diego).
+This repository consists of an experimental replication of 'An Adaptive Perspective on Visual Working Memory Distortions' by Chunharas, Rademaker, Brady, and Serences (2022, Journal of Experimental Psychology). Data collected using the UC San Diego SONA platform, with a modernized version of the task code built using the Brady Lab's plugins (Vision and Memory Lab @ UC San Diego).
 
 File Structure:
 

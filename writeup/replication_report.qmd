@@ -1,43 +1,48 @@
 ---
-title: "Replication of 'An Adaptive Perspective on Visual Working Memory Distortions' by Chunharas, Rademaker, Brady, and Serences (2022, Journal of Experimental Psychology)"
+title: "Replication of 'An Adaptive Perspective on Visual Working Memory Distortions' by Chunharas, Rademaker, Brady, and Serences (2022, Journal of Experimental Psychology: General)"
 author: "James Ashby"
 date: "`r format(Sys.time(), '%B %d, %Y')`"
 format:
   pdf:
+    include-in-header:
+      text: |
+        \usepackage{fvextra}
+        \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
     toc: true
-    toc_depth: 3
+    toc-depth: 3
 ---
 
 {{< pagebreak >}}
 
 ## Introduction
 
-This repository is a replication of experiment 1 from 'An Adaptive Perspective on Visual Working Memory Distortions' by Chunharas, Rademaker, Brady, and Serences (2022, Journal of Experimental Psychology). The focus of the original paper was to elucidate functional properties of visual working memory (VWM), however experiment 1 focused exclusively on repulsion bias. Repulsion bias is a memory distortion which serves to preserve representations of items as they are held in VWM, making them more distinct from one another over time as the representation loses fidelity. The author's goal for experiment 1 was to capture repulsion bias as a distinct memory distortion, ensuring prior evidence wasn't due to a response strategy that might've been used in prior continuous report tasks. Researchers settled on a task where participants remember a small set of very similar, yet distinguishable colors. They decided to use a two-alternative forced choice (2-AFC) task where participants briefly saw two colors, then were asked to recall a target color from two color choices (one being the correct color, one being a foil). Experiment 1 yielded very strong evidence for repulsion bias as a feature visual working memory, as participants were "better at rejecting a foil color that was distorted toward the non-target memory item than rejecting a foil color that was distorted away from the non-target memory item" (Chunharas, 2022).
+This report describes a replication of experiment 1 from 'An Adaptive Perspective on Visual Working Memory Distortions' by Chunharas, Rademaker, Brady, and Serences (2022, Journal of Experimental Psychology: General). The focus of the original paper was to elucidate functional properties of visual working memory (VWM), however experiment 1 focused exclusively on repulsion bias. Repulsion bias is a memory distortion which serves to preserve representations of items as they are held in VWM, making them more distinct from one another over time as the representation loses fidelity. The authors' goal for experiment 1 was to capture repulsion bias as a distinct memory distortion, ensuring prior evidence wasn't due to a response strategy that might've been used in prior continuous report tasks. Researchers settled on a task where participants remember a small set of very similar, yet distinguishable colors. They decided to use a two-alternative forced choice (2-AFC) task where participants briefly saw two colors, then were asked to recall a target color from two color choices (one being the correct color, one being a foil). Experiment 1 yielded very strong evidence for repulsion bias as a feature of visual working memory, as participants were "better at rejecting a foil color that was distorted toward the non-target memory item than rejecting a foil color that was distorted away from the non-target memory item" (Chunharas et al., 2022).
 
-For this replication, the experiment will consist of the same 2-AFC VWM task from Experiment 1 of Chunharas, 2022, still in an online format, but instead using the SONA platform for participant data collection. The task code will be fully rewritten using HTML and jsPsych (with plugins from the UCSD Vision and Memory lab) since the original experiment code was outdated. Thankfully, all of the paper's code was registered via OSF, including the original code for the task, participant data, and analysis code (linked below). After data collection from a new sample, confirmatory data analysis will consist of a paired t-test comparing toward and away foil condition accuracy, as well as a t-test comparing each foil condition to chance. The original data analysis recorded toward vs. away gave t(44)=3.98, p<.001, toward vs. chance gave t(44)=3.73, p=.0006, and away vs. chance gave t(44)=-1.76, p=.08.
+For this replication, the experiment consisted of the same 2-AFC VWM task from Experiment 1 of Chunharas et al., 2022, still in an online format, but instead using the SONA platform for participant data collection. The task code was fully rewritten using HTML and jsPsych (with plugins from the UCSD Vision and Memory lab) since the original experiment code was outdated. The original task code, data, and analysis code were all found on OSF. After data collection from a new sample, confirmatory data analysis consisted of a paired t-test comparing toward and away foil condition accuracy, as well as a t-test comparing each foil condition to chance. The original data analysis recorded toward vs. away gave t(44)=3.98, p<.001, toward vs. chance gave t(44)=3.73, p=.0006, and away vs. chance gave t(44)=-1.76, p=.08.
 
-Small note on a possible type in the original paper: The caption for Figure 1c in the text reports the test of toward-foil accuracy against chance as t(44) = 3.73, p = .006. However, a two-sided p-value for t(44) = 3.73 is approximately .0006, and after recomputing the test from original Experiment 1 data file found on OSF gives t(44) = 3.73, p = .00055. Only a small typo, but I thought it was worth noting, since I report .0006 as the p-value in this write-up.
+Small note on a possible typo in the original paper: The caption for Figure 1c in the text reports the test of toward-foil accuracy against chance as t(44) = 3.73, p = .006. However, a two-sided p-value for t(44) = 3.73 is approximately .0006, and after recomputing the test from original Experiment 1 data file found on OSF gives t(44) = 3.73, p = .00055. Only a small typo, but I thought it was worth noting, since I report .0006 as the p-value in this write-up.
 
 [Replication Repository](https://github.com/jamesrashby21/chunharas2022)
 
 [Link to Preregistration](https://doi.org/10.17605/OSF.IO/5WFDS)
 
-[Link to Paradigm](https://ccnlab.ucsd.edu/jaashby/26TR04/chunharas2022.html?subjectId=ME)
+[Link to Paradigm](https://ccnlab.ucsd.edu/jaashby/26TR04/chunharas2022.html?test=1)
 
-[Original Paper](https://dx.doi.org/10.1037/xlm0001014)
+[Original Paper](https://doi.org/10.1037/xge0001191)
 
 -------------------------------------------------------------------------------
 
 
 ## Methods
 
-I rebuilt the task code for experiment 1 of Chunharas et al. (2022) using jsPsych v8.4 and the Brady Vision and Memory Lab plugins. Participants were presented with two colors 45° apart, that were shown for 150 ms, followed by a 750 ms delay, and a two-alternative forced choice (2-AFC) between the cued color and a foil 6° away (toward or away from the non-target color; 60 trials per condition, with 12 catch trials, 132 in total). Responses were made via key press, 'z' for the color choice on the left, and 'm' for the color choice on the right. Additional functionality for forced fullscreen, a practice trial, response safeguards, and catch trials. Catch trials will be used to exclude non-engaged participants, answering less than 9 of these 12 catch trials correctly will result in exclusion from data analysis. Confirmatory will consist of **a paired t-test comparing toward and away foil condition accuracy**, as well as a t-test comparing each foil condition to chance.
+I rebuilt the task code for experiment 1 of Chunharas et al. (2022) using jsPsych v8.4 and the Brady Vision and Memory Lab plugins. Participants were presented with two colors 45° apart, that were shown for 150 ms, followed by a 750 ms delay, and a two-alternative forced choice (2-AFC) between the cued color and a foil 6° away (toward or away from the non-target color; 60 trials per condition, with 12 catch trials, 132 in total). Responses were made via key press, 'z' for the color choice on the left, and 'm' for the color choice on the right. I also added functionality for forced full-screen, a practice trial, response safeguards, and catch trials. Catch trials were used to exclude non-engaged participants; answering fewer than 10 of these 12 catch trials correctly resulted in exclusion from data analysis. Confirmatory analyses consisted of **a paired t-test comparing toward and away foil condition accuracy**, as well as a t-test comparing each foil condition to chance.
 
 ### Power Analysis
 
-Reproduction of original paper's data analysis will be conducted first. While the original effect size not displayed in the original, it can be extrapolated from the original data file. Finally, a power analysis to determine an adequate replication sample size.
+I first reproduced the original paper's data analysis. While the original effect size was not reported in the original paper, I computed it from the original data file. Finally, I ran a power analysis to determine an adequate replication sample size.
 
 ```{r}
+#| message: false
 # Original Paper Results
 
 library(pwr)
@@ -94,49 +99,51 @@ res
 
 ### Planned Sample
 
-The sample will consist of UC San Diego undergraduates, recruited via the SONA platform, and compensated with class credit for their participation (Target n = 60). The anticipated sample will be pre-screened to ensure they are at least 18 years of age, and have normal or corrected-to-normal vision without any color-blindness. The larger sample is due to the WEIRD (Western, educated, industrialized, rich, and democratic) nature of the SONA population, as well as extraneous noise that can sometimes occur during online experiments among a busy undergraduate student body. 
+The sample consisted of UC San Diego undergraduates, recruited via the SONA platform, and compensated with class credit for their participation (Target n = 60). Participants were pre-screened to ensure they were at least 18 years of age, and had normal or corrected-to-normal vision without any color-blindness. The larger sample was due to the WEIRD (Western, educated, industrialized, rich, and democratic) nature of the SONA population, as well as extraneous noise that can sometimes occur during online experiments among a busy undergraduate student body. 
 
 ### Materials
 
-All materials consist of the code needed to recreate the task, jsPsych plugins from the UCSD Vision and Memory Lab plugins and access to the online SONA platform.
+All materials consist of the code needed to recreate the task, jsPsych plugins from the UCSD Vision and Memory Lab and access to the online SONA platform.
 
 ### Procedure	
 
-The task was coded in HTML and Javascript, using jsPsych plugins made by the UCSD Vision and Memory lab. The task display will consist of a 360x360 pixel white background with a 1 pixel wide border, with a fixation cross in the center, surrounded by 12 small circular placeholders each centered at a distance of 120 pixels. Each placeholder should have a radius of 20 pixels, and will be 62 pixels apart when measuring center-to-center. There will be 6 placeholders on the left side of the screen, and 6 on the right. There are also two empty placeholders for the response options for the 2-AFC, 35 pixels to the left and right of the fixation cross. Finally, the location probe on screen will be a black circle surrounding where the target color was during the initial exposure. Participants will choose between the two presented colors, using Z to select the left color, and M to select the right color.
+The task was coded in HTML and Javascript, using jsPsych plugins made by the UCSD Vision and Memory lab. The task display consisted of a 360x360 pixel white background with a 1 pixel wide border, with a fixation cross in the center, surrounded by 12 small circular placeholders each centered at a distance of 120 pixels. Each placeholder had a radius of 20 pixels, and placeholders were 62 pixels apart when measuring center-to-center. There were 6 placeholders on the left side of the screen, and 6 on the right. There were also two empty placeholders for the response options for the 2-AFC, 35 pixels to the left and right of the fixation cross. Finally, the location probe on screen was a black circle surrounding where the target color was during the initial exposure. Participants chose between the two presented colors, using Z to select the left color, and M to select the right color.
 
-The task consisted of showing participants two colors on the color wheel, one "correct" color, and one non-target color, which will always be 45º away in color space from the correct color. There were also 2 empty placeholders between each of the two memory items. Following a 750ms delay, a location cue appears on screen identifying the correct color. This was followed by the two placeholders next to the fixation cross presenting two response options. One response was always the correct color, while the other was always a foil, which differed either by 6º toward the non-target color, or 6º away totaling 132 trials (60 trials each, balanced across conditions, plus 12 catch trials). The position of the correct color on either the left or right of the fixation cross was randomized. The participants were asked to select one of the two color choices on screen on either the left (Z key) or on the right (M key), before advancing.
+The task consisted of showing participants two colors on the color wheel, one "correct" color, and one non-target color, which was always 45º away in color space from the correct color. There were also 2 empty placeholders between each of the two memory items. Following a 750ms delay, a location cue appeared on screen identifying the correct color (where it was), along with two response options on either side of the fixation cross. One response was always the correct color, while the other was always a foil, which differed either by 6º toward the non-target color, or 6º away totaling 132 trials (60 trials each, balanced across conditions, plus 12 catch trials). The position of the correct color on either the left or right of the fixation cross was randomized. The participants were asked to select one of the two color choices on screen on either the left (Z key) or on the right (M key), before advancing.
 
 ### Analysis Plan
 
-Confirmatory data analysis will consist of running a paired samples t-test comparing the accuracy between the two foil conditions in the 2-AFC task. Additional t-tests will be ran on the accuracy of each condition compared to chance (50%).
+Confirmatory data analysis consisted of running a paired samples t-test comparing the accuracy between the two foil conditions in the 2-AFC task. Additional t-tests were run on the accuracy of each condition compared to chance (50%).
 
-I also plan to visualize the data, and plot novel figures including both participant accuracy by condition, reaction time, and performance depending on hemifield.
+I also planned to visualize the data, and plot novel figures including both participant accuracy by condition, reaction time, and performance depending on hemifield.
 
 ### Differences from Original Study
 
-(1) Experimental Procedure Inconsistencies -- During the recreation of the task's code I followed the original paper’s methods rather than the shared task code found on OSF where the two differed on presentation of stimuli, with one exception noted below. The code placed the two colors at one of 12 fixed location pairs exactly three placeholders apart, added independent ±3° jitter to each item’s hue, and centered the response options ±30 px from fixation. Whereas the paper describes two randomly chosen placeholders with at least two empty placeholders between them, a color separation of exactly 45°, and options at ±35 px. I implemented the paper’s descriptions for the color separation (exactly 45°, no jitter) and for the response options (±35 px). For the item locations I followed the original code instead: the non-target is always exactly three placeholders (90°) from the target, with two empty placeholders between them, and whether it falls clockwise or counter-clockwise of the target is chosen at random on every trial. This satisfies the paper’s “at least two empty placeholders” description, and it keeps the spatial separation between the two items the same on every trial, as in the original task code. Stimulus colors were generated with the color wheel implemented in the original code (L = 65, a = 9, b = 9, radius 50) rather than the parameters reported in the paper (L = 70, a = 20, b = 38, radius 60), because those values fall largely outside the displayable RGB range under the code’s conversion (201 of 360 hues). The location of the target color is also balanced across the 12 placeholders (each placeholder holds the target 10 times, excluding catch trials).
+(1) Experimental Procedure Inconsistencies -- During the recreation of the task's code I followed the original paper’s methods rather than the shared task code found on OSF where the two differed on presentation of stimuli, with some exceptions noted below. The code placed the two colors at one of 12 fixed location pairs exactly three placeholders apart, added independent ±3° jitter to each item’s hue, and centered the response options ±30 px from fixation. Whereas the paper describes two randomly chosen placeholders with at least two empty placeholders between them, a color separation of exactly 45°, and options at ±35 px. I implemented the paper’s descriptions for the color separation (exactly 45°, no jitter) and for the response options (±35 px). For the item locations I followed the original code instead: the non-target is always exactly three placeholders (90°) from the target, with two empty placeholders between them, and whether it falls clockwise or counter-clockwise of the target is chosen at random on every trial. This satisfies the paper’s “at least two empty placeholders” description, and it keeps the spatial separation between the two items the same on every trial, as in the original task code. Stimulus colors were generated with the color wheel implemented in the original code (L = 65, a = 9, b = 9, radius 50) rather than the parameters reported in the paper (L = 70, a = 20, b = 38, radius 60), because those values fall largely outside the displayable RGB range under the code’s conversion (201 of 360 hues). The location of the target color is also balanced across the 12 placeholders (each placeholder holds the target 10 times, excluding catch trials).
 
 (2) Small Deviations Due to Plugins -- Other differences come from the implementation of the updated plugins: the display box was 360 px rather than 500 px (ring radius and item size matched the paper's design), the target color was probed with a black ring surrounding it, instead of a triangle pointing to it. Fixation was a plus sign preceded by a 2,000 ms fixation interval taken from the original code, and the code was adapted to run participants through SONA rather than MTurk.
 
-(3) Shuffling Bug -- The original task code found on OSF contained a small shuffling error: shuffle() reorders an array in place and returns that same array, so the assignment of target and non-target for each location pair fixed for the whole session. This is to say, before the colors are filled, a pair of locations for initial display (say 0 and 3) are chosen and then randomly assigned to be the target or the non-target color. The shuffling error caused the same location to be assigned to contain the target color for each pair of locations (For location pair 0 and 3, location 3 always contained the target color, it wasn't randomized). In simulations of the original code, on average 3 of the 12 locations were never the target, 6 were the target on 10 of the 120 main trials, and 3 were the target on 20. Our version redraws the locations on every trial, thus the location of the target color is balanced across the 12 locations (10 times for each location).
+(3) Shuffling Bug -- The original task code found on OSF contained a small shuffling error: shuffle() reorders an array in place and returns that same array, so the assignment of target and non-target for each location pair was fixed for the whole session. This is to say, before the colors are filled, a pair of locations for initial display (say 0 and 3) are chosen and then randomly assigned to be the target or the non-target color. The shuffling error caused the same location to be assigned to contain the target color for each pair of locations (For location pair 0 and 3, location 3 always contained the target color, it wasn't randomized). In simulations of the original code, on average 3 of the 12 locations were never the target, 6 were the target on 10 of the 120 main trials, and 3 were the target on 20. Our version redraws the locations on every trial, thus the location of the target color is balanced across the 12 locations (10 times for each location).
 
-(4) Miscellaneous -- This new task also included 12 catch trials where the foil is 180° away from the target color, in order to catch online participants who are not engaged with the task. Another added feature was participants only had 10 seconds to respond, while the original study does not mention any limit on trial response duration. A forced full-screen functionality was also added to prevent participants from leaving during the task. Participants also completed one practice trial at the beginning of the task as a part of the instructions, and moved on whether they answered correctly or not. Safeguards for responses were also implemented, preventing participants from rushing through trials without trying, and limiting their response window to 10 seconds. As well as completing an additional briefing form at the end of the task which included age, gender, and sex assigned at birth. 
+(4) Miscellaneous -- This new task also included 12 catch trials where the foil is 180° away from the target color, in order to catch online participants who are not engaged with the task. Another added feature was participants only had 10 seconds to respond, while the original study does not mention any limit on trial response duration. A forced full-screen functionality was also added to prevent participants from leaving during the task. Participants also completed one practice trial at the beginning of the task as a part of the instructions, and moved on whether they answered correctly or not. Safeguards for responses were also implemented, preventing participants from rushing through trials without trying. Participants also completed an additional briefing form at the end of the task which included age, gender, and sex assigned at birth. 
 
-(5) Exclusion Criteria -- The original paper didn't list any participant exclusions, as the task itself is made to be difficult, as average accuracy is usually around chance. However with our addition of the catch trials (where the correct choice is abundantly clear), we are able to set an exclusion criteria to deal with an online sample where we cannot control for distractions. For trials where the participant did not respond within 10 seconds, the specific trial will be discarded during data analysis. Confirmatory tests will be conducted on the total population, as well as on a sub-population who answered at least 9 of the 12 catch trials correctly. Since a participant guessing at random would meet this criterion according to a probability of .019.
+(5) Exclusion Criteria -- The original paper didn't list any participant exclusions, as the task itself is made to be difficult, as average accuracy is usually around chance. However with our addition of the catch trials (where the correct choice is abundantly clear), we set an exclusion criterion to deal with an online sample where we cannot control for distractions. For trials where the participant did not respond within 10 seconds, the specific trial was discarded during data analysis. Confirmatory tests were conducted on the total population, as well as on a sub-population who answered at least 10 of the 12 catch trials correctly.
 
 ### Methods Addendum (Post Data Collection)
 
-While the original target sample was 60 participants, due to an abundance of caution and high traffic on the SONA platform: data was collected from 80 participants
+Data collection occurred from November 19-26, 2026, via the online UCSD SONA platform. While the original target sample was 60 participants, due to an abundance of caution and high traffic on the SONA platform at the time of collection, the target sample was expanded to 80 participants. As planned, participants who answered fewer than 10 of the 12 catch trials correctly were excluded. A participant guessing at random would meet this criterion only 1.9% of the time, so the catch trials can identify non-engaged participants. 26 of 80 participants (32.5%) answered fewer than 10 of the catch trials correctly, and were subsequently excluded.
 
 #### Actual Sample
 
-Final sample size was n = 80 (65 female, mean age of 20.6), after exclusions n = 61 (50 female, mean age of 20.6). 
+Final sample size was n = 80 (65 female, mean age of 20.6), after exclusions n = 54 (45 female, mean age of 20.3). 
 
 #### Differences from pre-data collection methods plan
 
 The target sample size was increased from 60 to 80 due to availability of participants, other than that no deviations.
 
 ## Results
+
+The confirmatory analysis, a paired samples t-test comparing toward vs. away accuracy, yielded t(53)=4.31; p=0.00007, dz = 0.59 (95% CI [0.30, 0.87]) for the participant sample following exclusions. On average, participants were 7.1 percentage points more accurate when the foil was distorted toward the non-target color, compared to when it was distorted away from it (95% CI [3.8, 10.4]). This effect size is incredibly close to the original paper's findings of (dz = .59, 95% CI [0.27, 0.91]). Notably, while the toward condition accuracy was shown to be above chance (t(53)=6.47, p<.001), accuracy in the away condition did not significantly differ from chance (t(53)=-0.26, p=.80).
 
 ### Confirmatory Analysis
 	
@@ -146,7 +153,7 @@ library(here)
 options(scipen = 999)   # No scientific notation
 
 #### Import data
-files <- list.files(here("writeup", "raw_data"), pattern = "\\.txt$", full.names = TRUE)
+files <- list.files(here("data", "raw_data"), pattern = "\\.txt$", full.names = TRUE)
 need <- c("subject","trial_kind","foil_direction","correct")
 dat   <- do.call(rbind, lapply(files, function(f) read.csv(f, colClasses = "character", na.strings = c("", "NA"))[, need]))
 dat$correct <- as.numeric(dat$correct)
@@ -173,8 +180,11 @@ run_tests <- function(use) {   # Paired t-test + chance tests for the participan
   d <- acc[use, "toward"] - acc[use, "away"]
   cat("Mean difference (toward - away):", round(mean(d), 3), "\n")
   cat("SD of differences:", round(sd(d), 3), "\n")
-  cat("Cohen's dz:", round(mean(d) / sd(d), 3), "\n\n")
-
+  cat("Cohen's dz:", round(mean(d) / sd(d), 3), "\n")
+  t_d <- unname(t.test(d)$statistic)   # 95% CI for dz (same method as the power analysis)
+  ci  <- sapply(c(.975, .025), function(p)
+           uniroot(function(ncp) pt(t_d, length(d) - 1, ncp) - p, t_d + c(-5, 5))$root) / sqrt(length(d))
+  cat("95% CI for dz: [", sprintf("%.2f", ci[1]), ",", sprintf("%.2f", ci[2]), "]\n\n")
   cat("One-sample t-tests vs. chance (50%)\n")
   vs_chance(acc[use, "toward"], "toward")
   vs_chance(acc[use, "away"],   "away")
@@ -182,9 +192,9 @@ run_tests <- function(use) {   # Paired t-test + chance tests for the participan
 
 #### Sample sizes
 section("1. Sample sizes")
-keep <- !is.na(catch_correct) & catch_correct >= 9   # Exclusion: fewer than 9 of 12 catch trials correct
+keep <- !is.na(catch_correct) & catch_correct >= 10   # Exclusion: fewer than 10 of 12 catch trials correct
 cat("Entire sample: N =", nrow(acc), "\n")
-cat("Excluded (fewer than 9 of 12 catch trials correct):", sum(!keep), "\n")
+cat("Excluded (fewer than 10 of 12 catch trials correct):", sum(!keep), "\n")
 cat("Exclusion sample: N =", sum(keep), "of", nrow(acc), "\n")
 
 #### Entire sample
@@ -310,10 +320,10 @@ ppt$catch_correct <- by_s(ifelse(trials$trial_kind == "catch", trials$correct, N
 #### Catch-trial accuracy
 cat("Catch trials: mean", round(mean(ppt$catch_correct), 1), "of 12 correct (",
     round(100 * mean(ppt$catch_correct) / 12), "%);", sum(keep), "of", N,
-    "participants answered at least 9 of 12 correctly\n")
+    "participants kept.\n")
 
 #### Toward vs. Away accuracy, split by whether the target and non-target were on the same side of fixation (exclusion sample)
-stopifnot("No same_hemifield data: remove older pilot files from raw_data" = any(!is.na(full$same_hemifield)))
+stopifnot("No same_hemifield data found in raw_data" = any(!is.na(full$same_hemifield)))
 hm <- subset(full, trial_kind == "main" & subject %in% rownames(acc)[keep])
 hm$hemi <- ifelse(hm$same_hemifield == 1, "Same side", "Opposite sides")
 acc_h <- tapply(hm$correct, list(hm$subject, hm$foil_direction, hm$hemi), mean)
@@ -360,6 +370,13 @@ eff_same <- acc_h[, "toward", "Same side"] - acc_h[, "away", "Same side"]
 eff_opp  <- acc_h[, "toward", "Opposite sides"] - acc_h[, "away", "Opposite sides"]
 cat("Toward vs. away, same side:              ", t_txt(acc_h[, "toward", "Same side"], acc_h[, "away", "Same side"]), "\n")
 cat("Toward vs. away, opposite sides:         ", t_txt(acc_h[, "toward", "Opposite sides"], acc_h[, "away", "Opposite sides"]), "\n")
+cohen_dz <- function(x) mean(x) / sd(x)   # Cohen's dz for paired data
+cat("Cohen's dz, same side:                   ", sprintf("%.2f", cohen_dz(eff_same)), "\n")
+cat("Cohen's dz, opposite sides:              ", sprintf("%.2f", cohen_dz(eff_opp)), "\n")
+cat("Same side vs. opposite sides (interaction):",   # Interaction
+    paste0(t_txt(eff_same, eff_opp), ", dz = ", sprintf("%.2f", cohen_dz(eff_same - eff_opp))), "\n")
+cat("Mean toward - away, same side:", sprintf("%.1f%%", 100 * mean(eff_same)),
+    "| opposite sides:", sprintf("%.1f%%", 100 * mean(eff_opp)), "\n")
 ```
  
 
@@ -367,18 +384,18 @@ cat("Toward vs. away, opposite sides:         ", t_txt(acc_h[, "toward", "Opposi
 
 ### Summary of Replication Attempt
 
-Results from the replication yield similar results to those from the original paper, for the entirety of this discussion I will be focused on the exclusion sample's data analysis. The confirmatory analysis (paired samples t-test comparing toward vs. away accuracy) yielded t(60)=4.44; p=0.00004, dz = 0.57 for the replication, which is similar to the original paper's results of t(44)=3.98; p=0.00025, dz =.59. This replication attempt befitted from a larger sample size (n = 61), and more safeguards to mitigate the distractions that cannot be controlled for in an online format. Noise also could have been reduced by the implementation of catch trials, in order to exclude non-engaged participants. This could be the reason why we see a higher accuracy overall for participants in either condition. Due to the similarity in results and effect size, I consider this replication to be a success. This replication provides more evidence for the presence of a distinct repulsion bias in VWM.
+Results from the replication yielded similar results to those from the original paper, for the entirety of this discussion I focus on the exclusion sample's data analysis. The confirmatory analysis (paired samples t-test comparing toward vs. away accuracy) yielded t(53)=4.31; p=0.00007, dz = 0.59 for the replication, which is similar to the original paper's results of t(44)=3.98; p<.001, dz =.59 (computed from the original data). This replication attempt benefited from a larger sample size (n = 54), and more safeguards to mitigate the distractions that cannot be controlled for in an online format. Noise also could have been reduced by the implementation of catch trials, in order to exclude non-engaged participants. This could be the reason why we see a higher accuracy overall for participants in either condition. Due to the similarity in results and effect size, I consider this replication to be a success. This replication provides more evidence for the presence of a distinct repulsion bias in VWM. 
 
 ::: {#fig-compare layout-ncol=2 layout-valign="center"}
 
 ![Original (Chunharas et al., 2022, Experiment 1, N = 45)](figures/original_fig1c.png){#fig-orig}
 
-![Replication, exclusion sample (N = 61)](figures/accuracy_toward_away_excluded.png){#fig-rep}
+![Replication, exclusion sample (N = 54)](figures/accuracy_toward_away_excluded.png){#fig-rep}
 :::
 
 ### Commentary
 
-After sufficiently analyzing the data from both the original paper and the replication, I can affirm that the effect from the original paper replicates in this new population. Therefore, this replication presents additional evidence of repulsion bias as a functional distortion of VWM.  Exploratory analysis also yielded very compelling findings for accuracy when comparing the placement of the target and non-target colors in the array. It was found that there was a much more significant difference with toward vs. away conditions when both colors were on the same side of the screen (left vs. right), A paired t-test comparing conditions when both colors were on the same side yielded: t(60) = 5.01, p < .001, as compared to when they were on opposite sides: t(60) = 2.19, p = 0.033. However, this study is limited by an online sample, future studies should aim to replicate this effect using an in-person format.
+Following a review of the data analysis from both the original paper and this replication, I can affirm that the effect from the original paper replicates in this new sample population. Therefore, this replication presents additional evidence of repulsion bias as a functional distortion of VWM. However, it is worth noting that in the replication, the away condition was much closer to chance (.498, p = .80), as opposed to the original paper where the away condition accuracy was slightly lower (.483, p = .08). Exploratory analysis also showed that the difference in accuracy between the toward and away conditions could change, depending on where the colors appeared on the screen. The difference was much larger when the target and non-target appeared on the same side of the screen (11.0% difference; t(53) = 5.04, p < .001, dz = 0.69), compared to when they were on opposite sides (3.8% difference; t(53) = 1.97, p = .054, dz = 0.27). A paired t-test comparing the two differences shows a significant difference (t(53) = 3.03, p = .004, dz = 0.41). Just like the original study, this replication is also limited by the online format. Future studies should seek to replicate this effect using an in-person format.
 
 ```{r}
 ### Package Versions
